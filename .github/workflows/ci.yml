@@ -11,14 +11,27 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: corepack enable
-      - run: corepack prepare pnpm@9.15.4 --activate
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check:public
-      - run: pnpm check
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check public repository
+        run: pnpm check:public
+
+      - name: Run checks
+        run: pnpm check
