@@ -1,0 +1,26 @@
+{
+  "name": "@lzt-market-plus/indexer",
+  "version": "0.6.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node src/light-index.js",
+    "deep": "node src/deep-index.js",
+    "compare": "node src/compare-index-samples.js",
+    "import:light": "node src/import-light-index.js",
+    "stats": "node src/compute-price-stats.js",
+    "evaluate": "node src/evaluate-prices.js",
+    "snapshot": "node src/export-extension-snapshot.js",
+    "check": "node ../../scripts/check-js-syntax.mjs apps/indexer/src",
+    "outcomes:import": "node src/import-listing-outcomes.js",
+    "stats:sold": "node src/compute-sold-price-stats.js",
+    "benchmark:export": "node src/export-benchmark-holdout.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@lzt-market-plus/pricing-core": "workspace:*",
+    "pg": "^8.22.0"
+  }
+}

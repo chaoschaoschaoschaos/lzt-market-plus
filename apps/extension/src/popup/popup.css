@@ -1,0 +1,166 @@
+:root {
+  --bg: #1c1e22;
+  --bg-soft: #24262b;
+  --border: #33363d;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --green: #29b874;
+  --red: #e05252;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header__brand {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.header__brand span {
+  color: var(--green);
+}
+
+.header__profile {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.header__profile.ok {
+  color: var(--green);
+}
+
+.header__profile.error {
+  color: var(--red);
+}
+
+main {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section__title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.field label {
+  color: var(--muted);
+}
+
+.field input {
+  width: 64px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.watches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.watch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.watch__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watch__remove {
+  border: none;
+  background: none;
+  color: var(--red);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.footer a {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 12px;
+}

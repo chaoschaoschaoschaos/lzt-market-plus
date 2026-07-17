@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LZT Market Plus — панель управления</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand__mark" src="../../icons/icon48.png" alt="" aria-hidden="true" />
+        <div>
+          <strong>LZT Market Plus</strong>
+          <span>Market Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Разделы">
+        <a class="is-active" href="#overview">Обзор</a>
+        <a href="#modules">Модули</a>
+        <a href="#watchlist">Watchlist</a>
+        <a href="#api">API и токен</a>
+        <a href="#service">Обслуживание</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Локальный режим</strong>
+          <span>Настройки хранятся в Chrome</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="overview">
+        <div>
+          <p class="eyebrow">Панель управления</p>
+          <h1>Command Center</h1>
+          <p class="topbar__copy">
+            Токен, модули, watchlist, Telegram-уведомления и состояние расширения в одном месте.
+          </p>
+        </div>
+        <div class="topbar__actions">
+          <a class="button button--ghost" href="https://lzt.market/" target="_blank" rel="noopener">Открыть маркет</a>
+          <button class="button" id="check-token" type="button">Проверить токен</button>
+        </div>
+      </header>
+
+      <section class="metrics">
+        <article class="metric metric--green">
+          <span>Профиль</span>
+          <strong id="profile">Проверяю токен...</strong>
+          <small>статус API-доступа</small>
+        </article>
+        <article class="metric">
+          <span>Watchlist</span>
+          <strong id="watch-count">0</strong>
+          <small>сохранённых фильтров</small>
+        </article>
+        <article class="metric metric--amber">
+          <span>Интервал</span>
+          <strong id="interval-preview">5 мин</strong>
+          <small>проверка новых лотов</small>
+        </article>
+      </section>
+
+      <section class="grid grid--two">
+        <article class="panel" id="api">
+          <div class="panel__header">
+            <div>
+              <h2>API-токен</h2>
+              <p>Используется для запросов к LZT Market API.</p>
+            </div>
+            <span class="badge">storage.local</span>
+          </div>
+
+          <div class="token-row">
+            <input id="api-token" type="password" autocomplete="off" spellcheck="false" />
+            <button class="button" id="save-token" type="button">Сохранить</button>
+          </div>
+          <p class="hint" id="token-hint"></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Уведомления</h2>
+              <p>Каналы для watchlist-фильтров.</p>
+            </div>
+            <span class="badge badge--green">browser + TG</span>
+          </div>
+
+          <div class="setting">
+            <div>
+              <strong>Браузерные уведомления</strong>
+              <span>Chrome уведомит и откроет лот по клику.</span>
+            </div>
+            <span class="switch switch--static is-on"></span>
+          </div>
+          <div class="setting">
+            <div>
+              <strong>Telegram-уведомления</strong>
+              <span>Фильтры уже сохраняют флаг для будущего бота.</span>
+            </div>
+            <span class="switch switch--static is-on"></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="modules">
+        <div class="panel__header">
+          <div>
+            <h2>Модули расширения</h2>
+            <p>Включение функций на страницах маркета.</p>
+          </div>
+          <button class="button button--ghost" id="enable-all" type="button">Включить всё</button>
+        </div>
+        <div class="module-list" id="modules-list"></div>
+      </section>
+
+      <section class="grid grid--two" id="watchlist">
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Watchlist</h2>
+              <p>Интервал проверки и сохранённые фильтры.</p>
+            </div>
+            <span class="badge">Snipe Assistant</span>
+          </div>
+
+          <label class="field">
+            <span>Интервал проверки, минут</span>
+            <input id="interval" type="number" min="1" max="60" step="1" />
+          </label>
+
+          <div class="watch-list" id="watches"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Подсказка</h2>
+              <p>Как добавить фильтр.</p>
+            </div>
+            <span class="badge badge--green">новое</span>
+          </div>
+
+          <div class="guide">
+            <div class="guide__step">1</div>
+            <p>Открой поиск на маркете и выставь нужные параметры.</p>
+            <div class="guide__step">2</div>
+            <p>Нажми «Уведомлять в браузере» или «Уведомлять в ТГ».</p>
+            <div class="guide__step">3</div>
+            <p>Фильтр появится тут и будет проверяться фоновым снайпером.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="service">
+        <div class="panel__header">
+          <div>
+            <h2>Обслуживание</h2>
+            <p>Кэш API и базовые настройки расширения.</p>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button class="button button--ghost" id="clear-cache" type="button">Очистить кэш</button>
+          <button class="button button--danger" id="reset-settings" type="button">Сбросить настройки</button>
+        </div>
+        <p class="hint" id="service-hint"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

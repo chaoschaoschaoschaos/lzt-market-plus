@@ -1,0 +1,18 @@
+{
+  "name": "@lzt-market-plus/api",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@lzt-market-plus/pricing-core": "workspace:*",
+    "@lzt-market-plus/shared": "workspace:*",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.6"
+  }
+}

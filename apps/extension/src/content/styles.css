@@ -1,0 +1,527 @@
+/* LZT Market Plus — стили вставок. Тёмная палитра под лолз, зелёные акценты. */
+
+:root {
+  --lztp-bg: #1c1e22;
+  --lztp-bg-soft: #24262b;
+  --lztp-border: #33363d;
+  --lztp-text: #e8eaed;
+  --lztp-muted: #9aa0a6;
+  --lztp-green: #29b874;
+  --lztp-red: #e05252;
+  --lztp-amber: #d9a53f;
+}
+
+/* ---------- Бейджи Price Intelligence ---------- */
+
+.lztp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.lztp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  background: var(--lztp-bg-soft);
+  border: 1px solid var(--lztp-border);
+  color: var(--lztp-text);
+  cursor: default;
+}
+
+.lztp-badge--good {
+  color: var(--lztp-green);
+  border-color: rgba(41, 184, 116, 0.4);
+}
+
+.lztp-badge--bad {
+  color: var(--lztp-red);
+  border-color: rgba(224, 82, 82, 0.4);
+}
+
+.lztp-badge--neutral {
+  color: var(--lztp-amber);
+  border-color: rgba(217, 165, 63, 0.4);
+}
+
+.lztp-badge--loading {
+  color: var(--lztp-muted);
+}
+
+/* ---------- Price Intelligence panel ---------- */
+
+.lztp-price-intel {
+  --lztp-panel-accent: var(--lztp-red);
+  --lztp-panel-border: rgba(224, 82, 82, 0.58);
+  --lztp-panel-bg: radial-gradient(circle at 92% 0%, rgba(224, 82, 82, 0.22), transparent 36%),
+    linear-gradient(180deg, rgba(70, 28, 30, 0.94), rgba(31, 25, 26, 0.96));
+  --lztp-panel-pill-bg: rgba(224, 82, 82, 0.15);
+  --lztp-panel-pill-border: rgba(224, 82, 82, 0.42);
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 36px);
+  max-width: calc(100% - 36px);
+  margin: 10px 18px 16px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--lztp-panel-border);
+  background: var(--lztp-panel-bg);
+  color: var(--lztp-text);
+  box-shadow: inset 3px 0 var(--lztp-panel-accent), inset 0 1px rgba(255, 255, 255, 0.04);
+  clear: both;
+}
+
+.lztp-price-intel--fixed-fallback {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999999;
+  width: min(620px, calc(100vw - 36px));
+  max-width: min(620px, calc(100vw - 36px));
+  max-height: min(72vh, 640px);
+  margin: 0;
+  overflow: auto;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5), inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.lztp-price-intel--good {
+  --lztp-panel-accent: var(--lztp-green);
+  --lztp-panel-border: rgba(41, 184, 116, 0.58);
+  --lztp-panel-bg: radial-gradient(circle at 92% 0%, rgba(41, 184, 116, 0.24), transparent 36%),
+    linear-gradient(180deg, rgba(19, 61, 43, 0.94), rgba(23, 34, 31, 0.96));
+  --lztp-panel-pill-bg: rgba(41, 184, 116, 0.15);
+  --lztp-panel-pill-border: rgba(41, 184, 116, 0.44);
+}
+
+.lztp-price-intel--neutral {
+  --lztp-panel-accent: var(--lztp-amber);
+  --lztp-panel-border: rgba(217, 165, 63, 0.58);
+  --lztp-panel-bg: radial-gradient(circle at 92% 0%, rgba(217, 165, 63, 0.24), transparent 36%),
+    linear-gradient(180deg, rgba(68, 53, 23, 0.94), rgba(36, 32, 24, 0.96));
+  --lztp-panel-pill-bg: rgba(217, 165, 63, 0.15);
+  --lztp-panel-pill-border: rgba(217, 165, 63, 0.44);
+}
+
+.lztp-price-intel--bad {
+  --lztp-panel-accent: var(--lztp-red);
+  --lztp-panel-border: rgba(224, 82, 82, 0.62);
+  --lztp-panel-bg: radial-gradient(circle at 92% 0%, rgba(224, 82, 82, 0.26), transparent 36%),
+    linear-gradient(180deg, rgba(74, 29, 31, 0.96), rgba(35, 24, 25, 0.98));
+  --lztp-panel-pill-bg: rgba(224, 82, 82, 0.16);
+  --lztp-panel-pill-border: rgba(224, 82, 82, 0.46);
+}
+
+.lztp-price-intel--limited {
+  --lztp-panel-accent: var(--lztp-amber);
+  --lztp-panel-border: rgba(217, 165, 63, 0.58);
+  --lztp-panel-bg: radial-gradient(circle at 92% 0%, rgba(217, 165, 63, 0.20), transparent 36%),
+    linear-gradient(180deg, rgba(62, 49, 24, 0.95), rgba(31, 29, 25, 0.97));
+  --lztp-panel-pill-bg: rgba(217, 165, 63, 0.14);
+  --lztp-panel-pill-border: rgba(217, 165, 63, 0.42);
+}
+
+.lztp-price-intel--loading {
+  --lztp-panel-accent: var(--lztp-muted);
+  --lztp-panel-border: rgba(154, 160, 166, 0.28);
+  --lztp-panel-bg: linear-gradient(180deg, rgba(36, 38, 43, 0.92), rgba(28, 30, 34, 0.92));
+  --lztp-panel-pill-bg: rgba(154, 160, 166, 0.1);
+  --lztp-panel-pill-border: rgba(154, 160, 166, 0.24);
+}
+
+.lztp-price-intel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lztp-price-intel__copy {
+  min-width: 0;
+}
+
+.lztp-price-intel__kicker {
+  margin-bottom: 3px;
+  color: var(--lztp-panel-accent);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.lztp-price-intel__title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.lztp-price-intel__sub {
+  margin-top: 4px;
+  color: var(--lztp-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.lztp-price-intel__confidence {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--lztp-panel-pill-border);
+  background: var(--lztp-panel-pill-bg);
+  color: var(--lztp-panel-accent);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.lztp-price-intel__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lztp-price-intel__metric {
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.lztp-price-intel__metric span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--lztp-muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.lztp-price-intel__metric strong {
+  display: block;
+  color: var(--lztp-text);
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.lztp-price-intel__range {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 11px;
+  color: var(--lztp-muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lztp-price-intel__range i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lztp-green), var(--lztp-amber), var(--lztp-red));
+  opacity: 0.88;
+}
+
+.lztp-price-intel__reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lztp-price-intel__reason {
+  min-width: 0;
+  min-height: 70px;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.lztp-price-intel__reason strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.lztp-price-intel__reason span {
+  display: block;
+  color: var(--lztp-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ---------- Кнопки ---------- */
+
+.lztp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--lztp-border);
+  background: var(--lztp-bg-soft);
+  color: var(--lztp-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lztp-btn:hover {
+  background: var(--lztp-border);
+}
+
+.lztp-btn--primary {
+  background: var(--lztp-green);
+  border-color: var(--lztp-green);
+  color: #0d1512;
+}
+
+.lztp-btn--primary:hover {
+  background: #23a165;
+}
+
+.lztp-btn--secondary {
+  color: var(--lztp-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lztp-btn--active {
+  color: var(--lztp-green);
+  border-color: rgba(41, 184, 116, 0.55);
+  background: rgba(41, 184, 116, 0.12);
+}
+
+.lztp-btn--danger {
+  color: var(--lztp-red);
+}
+
+/* ---------- Панель продавца ---------- */
+
+.lztp-seller-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  background: var(--lztp-bg);
+  border: 1px solid var(--lztp-border);
+}
+
+.lztp-seller-bar__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lztp-green);
+  margin-right: 4px;
+}
+
+/* ---------- Попап Trust Lens ---------- */
+
+.lztp-trust-popup {
+  position: absolute;
+  z-index: 99999;
+  min-width: 220px;
+  max-width: 300px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--lztp-bg);
+  border: 1px solid var(--lztp-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--lztp-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lztp-trust-popup__title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--lztp-green);
+}
+
+.lztp-trust-popup__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.lztp-trust-popup__row span:first-child {
+  color: var(--lztp-muted);
+}
+
+/* ---------- Блок покупок ---------- */
+
+.lztp-purchase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lztp-code-result {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--lztp-bg-soft);
+  border: 1px solid var(--lztp-green);
+  color: var(--lztp-green);
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+  user-select: all;
+}
+
+/* ---------- Снайпер ---------- */
+
+.lztp-snipe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  gap: 14px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(36, 38, 43, 0.96), rgba(28, 30, 34, 0.96));
+  border: 1px solid var(--lztp-border);
+}
+
+.lztp-snipe-bar--inline {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: min(100%, 620px);
+  min-height: 34px;
+  align-self: center;
+  gap: 10px;
+  padding: 0 6px 0 10px;
+  margin: 0;
+  border: 1px solid rgba(41, 184, 116, 0.24);
+  border-radius: 6px;
+  background: rgba(24, 27, 31, 0.96);
+}
+
+.lztp-snipe-bar__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+
+.lztp-snipe-bar--inline .lztp-snipe-bar__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.lztp-snipe-bar__label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lztp-green);
+  white-space: nowrap;
+}
+
+.lztp-snipe-bar__hint {
+  font-size: 12px;
+  color: var(--lztp-muted);
+}
+
+.lztp-snipe-bar--inline .lztp-snipe-bar__hint {
+  display: none;
+}
+
+.lztp-snipe-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.lztp-snipe-bar--inline .lztp-snipe-bar__actions {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.lztp-snipe-bar--inline .lztp-btn {
+  min-height: 28px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .lztp-price-intel {
+    width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+    margin: 10px;
+    padding: 12px;
+  }
+
+  .lztp-price-intel__head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lztp-price-intel__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lztp-price-intel__reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .lztp-snipe-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lztp-snipe-bar--inline {
+    width: 100%;
+  }
+
+  .lztp-snipe-bar__actions {
+    justify-content: flex-start;
+  }
+
+  .lztp-snipe-bar--inline .lztp-snipe-bar__actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Общее ---------- */
+
+.lztp-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999999;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--lztp-bg);
+  border: 1px solid var(--lztp-green);
+  color: var(--lztp-text);
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}

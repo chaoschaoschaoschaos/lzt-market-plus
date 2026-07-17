@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@lzt-market-plus/shared": ["packages/shared/src/index.ts"],
+      "@lzt-market-plus/pricing-core": ["packages/pricing-core/src/index.ts"],
+      "@lzt-market-plus/market-client": ["packages/market-client/src/index.ts"],
+      "@lzt-market-plus/db": ["packages/db/src/index.ts"]
+    },
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "dist"
+  }
+}

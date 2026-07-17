@@ -1,0 +1,10 @@
+{
+  "name": "@lzt-market-plus/extension",
+  "version": "1.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 extension for LZT Market Plus.",
+  "scripts": {
+    "check": "node ../../scripts/check-js-syntax.mjs apps/extension/src"
+  }
+}

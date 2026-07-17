@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+coverage/
+release/*.zip
+release/SHA256SUMS.txt
+data/benchmark/holdout.jsonl
+reports/benchmark.json
+reports/BENCHMARK.md
+
+*.tsbuildinfo

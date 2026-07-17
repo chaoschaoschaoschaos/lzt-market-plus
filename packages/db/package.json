@@ -1,0 +1,9 @@
+{
+  "name": "@lzt-market-plus/db",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "lzt-market-plus",
+  "version": "0.6.3",
+  "private": true,
+  "description": "Open-source market intelligence toolkit for Lolzteam Market.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty",
+    "check:js": "node scripts/check-js-syntax.mjs",
+    "test": "node --test",
+    "check": "pnpm build && pnpm check:js && pnpm test",
+    "lint": "pnpm typecheck && pnpm check:js",
+    "dev:indexer": "node apps/indexer/src/light-index.js",
+    "test:unit": "node scripts/run-unit-tests.mjs",
+    "benchmark": "node scripts/benchmark-pricing.mjs",
+    "benchmark:example": "node scripts/benchmark-pricing.mjs --input data/benchmark/holdout.example.jsonl --min-category 1",
+    "benchmark:export": "node apps/indexer/src/export-benchmark-holdout.js",
+    "check:public": "node scripts/check-public-repo.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.3"
+  }
+}
