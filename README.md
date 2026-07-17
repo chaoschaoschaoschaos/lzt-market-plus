@@ -21,6 +21,28 @@ LZT Market Plus распознаёт категорию и характерис�
 - предупреждения о гарантии, восстановлении, активности, продавце и других рисках;
 - работу прямо на странице лота без обязательного сервера, Node.js или PostgreSQL.
 
+## Демонстрация
+
+### Steam
+
+![Анализ Steam-лота](docs/screenshots/steam.png)
+
+### Supercell
+
+![Анализ Supercell-лота](docs/screenshots/supercell.png)
+
+### TikTok
+
+![Анализ TikTok-лота](docs/screenshots/tiktok.png)
+
+### Telegram
+
+![Анализ Telegram-лота](docs/screenshots/telegram.png)
+
+### Защита от недостоверной оценки
+
+![Недостаточно данных для надёжной оценки](docs/screenshots/guardrails.png)
+
 ## Быстрая установка расширения
 
 1. Скачайте ZIP расширения из раздела **GitHub Releases**.
